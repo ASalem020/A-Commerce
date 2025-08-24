@@ -1,0 +1,226 @@
+backend/
+│── manage.py
+│── requirements.txt
+│── .env
+│
+├── core/                # Main project settings
+│   ├── settings.py      # Environment configs
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+│
+├── apps/                # All Django apps go here
+│   ├── users/           # Authentication & profiles
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── views.py
+│   │   ├── urls.py
+│   │   └── tests.py
+│   │
+│   ├── products/        # Product catalog, categories
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── views.py
+│   │   ├── urls.py
+│   │   └── tests.py
+│   │
+│   ├── orders/          # Cart, checkout, payments
+│   │   ├── models.py
+│   │   ├── serializers.py
+│   │   ├── views.py
+│   │   ├── urls.py
+│   │   └── tests.py
+│   │
+│   └── reviews/         # Product reviews & ratings
+│       ├── models.py
+│       ├── serializers.py
+│       ├── views.py
+│       ├── urls.py
+│       └── tests.py
+│
+└── media/               # Uploaded product images
+
+Backend steps:
+
+Setup Django & DRF
+
+bash
+Copy
+Edit
+pip install django djangorestframework django-cors-headers Pillow python-decouple
+Use django-cors-headers for frontend-backend communication.
+
+Use Pillow for image handling.
+
+Use .env to keep secrets out of Git.
+
+Create apps
+
+users for authentication (JWT or Djoser).
+
+products for catalog.
+
+orders for cart, checkout, and payment.
+
+reviews for product ratings.
+
+Authentication
+
+Use JWT (via djangorestframework-simplejwt) for stateless login.
+
+Integrate Djoser for easy auth endpoints.
+
+Product Management
+
+Models for Product, Category, Inventory.
+
+Admin panel for managing products.
+
+Orders & Payments
+
+Models for Cart, Order, OrderItem.
+
+Integrate Stripe or PayPal API.
+
+Testing
+
+Write pytest or Django unit tests.
+
+
+frontend/
+│── index.html
+│── package.json
+│── vite.config.js
+│── .env
+│
+└── src/
+    ├── assets/               # Images, icons, styles
+    │   ├── css/
+    │   └── images/
+    │
+    ├── components/           # Reusable UI elements
+    │   ├── Navbar.jsx
+    │   ├── Footer.jsx
+    │   ├── ProductCard.jsx
+    │   ├── Loader.jsx
+    │   └── Pagination.jsx
+    │
+    ├── features/             # Redux slices or custom hooks
+    │   ├── auth/
+    │   │   ├── authSlice.js
+    │   │   └── authAPI.js
+    │   ├── products/
+    │   │   ├── productSlice.js
+    │   │   └── productAPI.js
+    │   ├── cart/
+    │   │   ├── cartSlice.js
+    │   │   └── cartAPI.js
+    │   └── orders/
+    │       ├── orderSlice.js
+    │       └── orderAPI.js
+    │
+    ├── pages/                # Page-level components
+    │   ├── Home.jsx
+    │   ├── ProductList.jsx
+    │   ├── ProductDetails.jsx
+    │   ├── Cart.jsx
+    │   ├── Checkout.jsx
+    │   ├── Login.jsx
+    │   ├── Register.jsx
+    │   ├── Profile.jsx
+    │   └── Orders.jsx
+    │
+    ├── routes/
+    │   ├── AppRoutes.jsx
+    │
+    ├── store/                # Redux store setup
+    │   └── store.js
+    │
+    ├── utils/                 # Helper functions
+    │   └── axiosInstance.js
+    │
+    └── main.jsx
+
+npm create vite@latest frontend --template react
+cd frontend
+npm install axios react-router-dom redux @reduxjs/toolkit react-redux
+
+Setup API connection (axiosInstance.js)
+Point it to http://localhost:8000/api/.
+
+Routing
+Use react-router-dom for page navigation.
+
+State Management
+Use Redux Toolkit to handle cart, products, and authentication globally.
+
+UI
+
+Use TailwindCSS or pure CSS for styling.
+
+Create reusable components (Navbar, ProductCard, etc.).
+
+Authentication
+
+Store JWT in localStorage.
+
+Create private routes for profile, checkout, orders.
+
+Cart & Checkout
+
+Use Redux for cart state.
+
+Sync with backend when logged in.
+
+
+
+
+3. Recommended Development Flow
+Follow this order to avoid rewrites:
+
+Backend
+
+Set up Django, DRF, CORS, JWT.
+
+Create users, products models.
+
+Add orders and payment logic.
+
+Test endpoints with Postman.
+
+Frontend
+
+Create folder structure.
+
+Set up routing & axios instance.
+
+Build auth (login/register).
+
+Build product listing & details page.
+
+Add cart functionality.
+
+Add checkout & payment integration.
+
+Final Polish
+
+Implement reviews & ratings.
+
+Add admin dashboard (React or Django admin).
+
+Optimize for SEO.
+
+Deploy (e.g., Django on Render, React on Vercel).
+
+4. What to Focus On
+Backend first — a broken API means a broken app.
+
+Authentication flow — get this right early.
+
+Cart syncing — persistent cart across sessions is crucial.
+
+Error handling — both backend validation & frontend error messages.
+
+Security — validate everything server-side.
+
+Responsive design — works on mobile first.
